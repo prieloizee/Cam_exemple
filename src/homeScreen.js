@@ -2,7 +2,7 @@ import React from "react";
 import { View, Button } from "react-native";
 import {useNavigation} from "@react-navigation/native";
 import { useState } from "react";
-import api from "./axios/api"
+import api from "./axios/axios"
 
 const HomeScreen = () => {
     const [stateLED, setStateLED] = useState({value: false});
@@ -31,7 +31,14 @@ const HomeScreen = () => {
             <View>
                 <Button title={stateLED.value ? "Desligar LED" : "Ligar LED"} onPress={ledToggle} color={stateLED.value ? "red" : "green"}/>
             </View>
+            <View style={{marginButton:20}}>
+                <Button
+                title="Listar Eventos"
+                onPress={()=> navigation.navigate("Eventos")}
+                />
+            </View>
         </View>
+        
     )
 
 }
